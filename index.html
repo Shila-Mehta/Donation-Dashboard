@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benevolent Trust | Donation Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Benevolent<span>Trust</span></h3>
+            <p class="mb-0 text-muted" style="color: rgba(255,255,255,0.7) !important; font-size: 0.9rem;">Transparent Donation Platform</p>
+        </div>
+        
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#causes" data-section="causes">
+                    <i class="fas fa-hand-holding-heart"></i> Donation Causes
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#needy" data-section="needy">
+                    <i class="fas fa-users"></i> Needy Contacts
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#givers" data-section="givers">
+                    <i class="fas fa-user-friends"></i> Donation Givers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#reports" data-section="reports">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#about" data-section="about">
+                    <i class="fas fa-info-circle"></i> About / Contact
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Navigation -->
+        <nav class="top-nav d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="mb-0" id="pageTitle">Dashboard Overview</h4>
+                <p class="text-muted mb-0" style="font-size: 0.9rem;">Welcome back, Admin!</p>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="search-filter me-3 d-none d-md-block">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search causes, contacts...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="navbar-toggler d-lg-none" type="button" id="sidebarToggler">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Content Container -->
+        <div class="content-container">
+            
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboard-section">
+                <div class="dashboard-header">
+                    <h1>Dashboard Overview</h1>
+                    <p class="text-muted">Monitor your impact, manage causes, and track donations with ease.</p>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="btn btn-action" data-bs-toggle="modal" data-bs-target="#createCauseModal">
+                        <i class="fas fa-plus-circle me-2"></i> Create New Cause
+                    </button>
+                    <button class="btn btn-action" data-bs-toggle="modal" data-bs-target="#addDonorModal">
+                        <i class="fas fa-user-plus me-2"></i> Add New Donor
+                    </button>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2>$1.2M</h2>
+                            <div class="stat-label">Total Raised</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up me-1"></i> +15% from last month
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2>48</h2>
+                            <div class="stat-label">Active Causes</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up me-1"></i> +5 from last month
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2>8,500</h2>
+                            <div class="stat-label">Total Donors</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up me-1"></i> +320 from last month
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card urgent">
+                            <h2>7</h2>
+                            <div class="stat-label">Urgent Causes</div>
+                            <div class="stat-change">
+                                <span class="badge bg-danger">2 New</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity & Top Causes -->
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="recent-activity">
+                            <h5 class="mb-4">Recent Activity</h5>
+                            <div class="activity-item d-flex">
+                                <div class="activity-icon">
+                                    <i class="fas fa-donate"></i>
+                                </div>
+                                <div>
+                                    <strong>John D.</strong> donated $250 to 'Clean Water Initiative'
+                                    <div class="text-muted small">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activity-icon">
+                                    <i class="fas fa-plus-circle"></i>
+                                </div>
+                                <div>
+                                    New cause <strong>'Education for All'</strong> created
+                                    <div class="text-muted small">5 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activity-icon">
+                                    <i class="fas fa-comment"></i>
+                                </div>
+                                <div>
+                                    <strong>Sarah P.</strong> left a message on 'Medical Aid for Children'
+                                    <div class="text-muted small">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-secret"></i>
+                                </div>
+                                <div>
+                                    Received $500 from an anonymous donor for 'Food Security'
+                                    <div class="text-muted small">2 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="table-container">
+                            <div class="p-3 border-bottom">
+                                <h5 class="mb-0">Top Causes Summary</h5>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Cause</th>
+                                            <th>Raised</th>
+                                            <th>Goal</th>
+                                            <th>Progress</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Clean Water Initiative</td>
+                                            <td>$12,000</td>
+                                            <td>$15,000</td>
+                                            <td>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar" style="width: 80%;"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Medical Aid for Children</td>
+                                            <td>$8,500</td>
+                                            <td>$10,000</td>
+                                            <td>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar" style="width: 85%;"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Education for All</td>
+                                            <td>$7,200</td>
+                                            <td>$9,000</td>
+                                            <td>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar" style="width: 80%;"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Food Security Program</td>
+                                            <td>$18,000</td>
+                                            <td>$20,000</td>
+                                            <td>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar" style="width: 90%;"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Donation Causes Section -->
+            <section class="content-section" id="causes-section">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1>Donation Causes</h1>
+                        <p class="text-muted">Explore active campaigns and contribute to causes that matter.</p>
+                    </div>
+                    <div class="d-flex">
+                        <div class="dropdown me-2">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                Filter by Category
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">All Categories</a></li>
+                                <li><a class="dropdown-item" href="#">Medical</a></li>
+                                <li><a class="dropdown-item" href="#">Education</a></li>
+                                <li><a class="dropdown-item" href="#">Emergency</a></li>
+                                <li><a class="dropdown-item" href="#">Food Security</a></li>
+                                <li><a class="dropdown-item" href="#">Community</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                Sort by
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Most Urgent</a></li>
+                                <li><a class="dropdown-item" href="#">Most Funded</a></li>
+                                <li><a class="dropdown-item" href="#">Newest</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Donation Cards -->
+                <div class="row g-4">
+                    <!-- Cause 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card donation-card">
+                            <div class="position-relative">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="badge badge-urgent">High Urgency</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Marawi Disaster Relief">
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">Rebuilding Lives After Disaster in Marawi</h5>
+                                    <span class="badge badge-verified">Verified</span>
+                                </div>
+                                <p class="card-text">Providing sustainable shelter, education, and medical aid to families affected by the 2017 Marawi conflict in the Philippines.</p>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar" style="width: 76%;"></div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mb-4">
+                                    <div class="amount-raised">$38,000</div>
+                                    <div class="amount-target">of $50,000</div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-donate" data-bs-toggle="modal" data-bs-target="#causeModal" data-cause="marawi">
+                                        <i class="fas fa-heart me-2"></i> Donate Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cause 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card donation-card">
+                            <div class="position-relative">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="badge bg-success">Almost Funded</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Education for Remote Villages">
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">Education for Remote Villages</h5>
+                                    <span class="badge badge-verified">Verified</span>
+                                </div>
+                                <p class="card-text">Providing essential educational resources and facilities to underserved children in remote villages for quality learning environments.</p>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar" style="width: 63%;"></div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mb-4">
+                                    <div class="amount-raised">$15,800</div>
+                                    <div class="amount-target">of $25,000</div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-donate" data-bs-toggle="modal" data-bs-target="#causeModal" data-cause="education">
+                                        <i class="fas fa-heart me-2"></i> Donate Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cause 3 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card donation-card">
+                            <div class="position-relative">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="badge badge-urgent">High Urgency</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Medical Aid for Children">
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">Medical Aid for Children</h5>
+                                    <span class="badge badge-verified">Verified</span>
+                                </div>
+                                <p class="card-text">Providing essential medical care, vaccinations, and nutritional support to underprivileged children in developing regions.</p>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar" style="width: 75%;"></div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mb-4">
+                                    <div class="amount-raised">$7,500</div>
+                                    <div class="amount-target">of $10,000</div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-donate" data-bs-toggle="modal" data-bs-target="#causeModal" data-cause="medical">
+                                        <i class="fas fa-heart me-2"></i> Donate Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cause 4 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card donation-card">
+                            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Clean Water Initiative">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">Clean Water Initiative</h5>
+                                    <span class="badge badge-verified">Verified</span>
+                                </div>
+                                <p class="card-text">Building sustainable water systems and providing access to clean drinking water for communities in drought-prone areas.</p>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar" style="width: 80%;"></div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mb-4">
+                                    <div class="amount-raised">$12,000</div>
+                                    <div class="amount-target">of $15,000</div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-donate" data-bs-toggle="modal" data-bs-target="#causeModal" data-cause="water">
+                                        <i class="fas fa-heart me-2"></i> Donate Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cause 5 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card donation-card">
+                            <img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Food Security Program">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">Food Security Program</h5>
+                                    <span class="badge badge-verified">Verified</span>
+                                </div>
+                                <p class="card-text">Ensuring food security for vulnerable families through sustainable farming initiatives and nutrition support programs.</p>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar" style="width: 90%;"></div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mb-4">
+                                    <div class="amount-raised">$18,000</div>
+                                    <div class="amount-target">of $20,000</div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-donate" data-bs-toggle="modal" data-bs-target="#causeModal" data-cause="food">
+                                        <i class="fas fa-heart me-2"></i> Donate Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cause 6 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card donation-card">
+                            <div class="position-relative">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="badge bg-info">New</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Community Garden Project">
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">Community Garden Project</h5>
+                                    <span class="badge bg-warning">Pending Verification</span>
+                                </div>
+                                <p class="card-text">Creating sustainable community gardens in urban areas to promote food independence and community engagement.</p>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar" style="width: 30%;"></div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mb-4">
+                                    <div class="amount-raised">$1,500</div>
+                                    <div class="amount-target">of $5,000</div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button class="btn btn-donate" data-bs-toggle="modal" data-bs-target="#causeModal" data-cause="garden">
+                                        <i class="fas fa-heart me-2"></i> Donate Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Needy Contacts Section -->
+            <section class="content-section" id="needy-section">
+                <h1 class="mb-4">Needy Contacts</h1>
+                <p class="text-muted mb-4">List of verified individuals and organizations in need of support.</p>
+                
+                <!-- Search and Filter -->
+                <div class="search-filter mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="Search by name, city, or category...">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>All Categories</option>
+                                <option>Medical</option>
+                                <option>Education</option>
+                                <option>Emergency</option>
+                                <option>Food Security</option>
+                                <option>Housing</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>All Status</option>
+                                <option>Verified</option>
+                                <option>Pending Verification</option>
+                                <option>Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Needy Contacts Table -->
+                <div class="table-container">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>City</th>
+                                    <th>Contact Number</th>
+                                    <th>Verification Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Marawi Community Foundation</td>
+                                    <td><span class="badge bg-primary">Emergency</span></td>
+                                    <td>Marawi City, Philippines</td>
+                                    <td>+63 917 123 4567</td>
+                                    <td><span class="badge badge-verified">Verified</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Village Development Foundation</td>
+                                    <td><span class="badge bg-info">Education</span></td>
+                                    <td>Rural Township, Anytown</td>
+                                    <td>+1 (555) 123-4567</td>
+                                    <td><span class="badge badge-verified">Verified</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Children's Hope Hospital</td>
+                                    <td><span class="badge bg-danger">Medical</span></td>
+                                    <td>Lagos, Nigeria</td>
+                                    <td>+234 801 234 5678</td>
+                                    <td><span class="badge badge-verified">Verified</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rural Education Initiative</td>
+                                    <td><span class="badge bg-info">Education</span></td>
+                                    <td>Kathmandu, Nepal</td>
+                                    <td>+977 1 456 7890</td>
+                                    <td><span class="badge badge-verified">Verified</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Disaster Relief Center</td>
+                                    <td><span class="badge bg-warning">Emergency</span></td>
+                                    <td>Istanbul, Turkey</td>
+                                    <td>+90 212 345 6789</td>
+                                    <td><span class="badge badge-urgent">Urgent</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Community Food Bank</td>
+                                    <td><span class="badge bg-success">Food Security</span></td>
+                                    <td>Chicago, USA</td>
+                                    <td>+1 (312) 555-0123</td>
+                                    <td><span class="badge badge-verified">Verified</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rohingya Refugee Camp</td>
+                                    <td><span class="badge bg-warning">Emergency</span></td>
+                                    <td>Cox's Bazar, Bangladesh</td>
+                                    <td>+880 18 1234 5678</td>
+                                    <td><span class="badge badge-urgent">Urgent</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Elderly Care Home</td>
+                                    <td><span class="badge bg-danger">Medical</span></td>
+                                    <td>Mumbai, India</td>
+                                    <td>+91 22 2345 6789</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Donation Givers Section -->
+            <section class="content-section" id="givers-section">
+                <h1 class="mb-4">Donation Givers</h1>
+                <p class="text-muted mb-4">Recent donors who have contributed to various causes.</p>
+                
+                <!-- Donation Givers Table -->
+                <div class="table-container">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Donor Name</th>
+                                    <th>Amount</th>
+                                    <th>Donation Type</th>
+                                    <th>Date</th>
+                                    <th>Optional Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Anonymous Donor</td>
+                                    <td class="fw-bold text-success">$500.00</td>
+                                    <td><span class="badge bg-primary">Online</span></td>
+                                    <td>Oct 26, 2023 10:00</td>
+                                    <td class="fst-italic">For a noble cause. Keep up the great work!</td>
+                                </tr>
+                                <tr>
+                                    <td>Evelyn R.</td>
+                                    <td class="fw-bold text-success">$120.50</td>
+                                    <td><span class="badge bg-info">Bank Transfer</span></td>
+                                    <td>Oct 25, 2023 14:30</td>
+                                    <td class="fst-italic">Hope this helps someone in need.</td>
+                                </tr>
+                                <tr>
+                                    <td>John D.</td>
+                                    <td class="fw-bold text-success">$1,500.00</td>
+                                    <td><span class="badge bg-primary">Online</span></td>
+                                    <td>Oct 24, 2023 09:15</td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td>Community Supporter</td>
+                                    <td class="fw-bold text-success">$75.00</td>
+                                    <td><span class="badge bg-secondary">Cash</span></td>
+                                    <td>Oct 23, 2023 11:45</td>
+                                    <td class="fst-italic">Small contribution, big heart.</td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah M.</td>
+                                    <td class="fw-bold text-success">$250.00</td>
+                                    <td><span class="badge bg-warning">In-Kind</span></td>
+                                    <td>Oct 22, 2023 16:00</td>
+                                    <td>Donated medical supplies for the recent disaster.</td>
+                                </tr>
+                                <tr>
+                                    <td>Global Hearts Foundation</td>
+                                    <td class="fw-bold text-success">$10,000.00</td>
+                                    <td><span class="badge bg-info">Bank Transfer</span></td>
+                                    <td>Oct 20, 2023 10:30</td>
+                                    <td>Supporting your educational initiatives.</td>
+                                </tr>
+                                <tr>
+                                    <td>David L.</td>
+                                    <td class="fw-bold text-success">$80.00</td>
+                                    <td><span class="badge bg-primary">Online</span></td>
+                                    <td>Oct 19, 2023 13:00</td>
+                                    <td class="fst-italic">Every little bit counts!</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane S.</td>
+                                    <td class="fw-bold text-success">$1,000.00</td>
+                                    <td><span class="badge bg-primary">Online</span></td>
+                                    <td>Oct 18, 2023 09:45</td>
+                                    <td>In memory of my grandmother who believed in education for all.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Reports Section -->
+            <section class="content-section" id="reports-section">
+                <h1 class="mb-4">Reports</h1>
+                <p class="text-muted mb-4">Generate and view detailed reports of donation activities.</p>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card donation-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-file-invoice-dollar fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">Donation Summary</h5>
+                                <p class="card-text">Monthly and yearly donation reports with breakdown by category.</p>
+                                <button class="btn btn-action">Generate Report</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card donation-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-chart-line fa-3x text-success"></i>
+                                </div>
+                                <h5 class="card-title">Performance Analytics</h5>
+                                <p class="card-text">Analytics on cause performance, donor engagement, and growth trends.</p>
+                                <button class="btn btn-action">View Analytics</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card donation-card">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-download fa-3x text-info"></i>
+                                </div>
+                                <h5 class="card-title">Export Data</h5>
+                                <p class="card-text">Export donor lists, cause data, and transaction records in multiple formats.</p>
+                                <button class="btn btn-action">Export Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Report Table -->
+                <div class="table-container mt-5">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Recent Reports</h5>
+                        <button class="btn btn-sm btn-action">Generate New Report</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Report Name</th>
+                                    <th>Type</th>
+                                    <th>Date Generated</th>
+                                    <th>Period</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Q4 2023 Donation Summary</td>
+                                    <td><span class="badge bg-primary">Financial</span></td>
+                                    <td>Jan 5, 2024</td>
+                                    <td>Oct 1 - Dec 31, 2023</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                        <button class="btn btn-sm btn-outline-success">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Annual Performance Review 2023</td>
+                                    <td><span class="badge bg-success">Analytics</span></td>
+                                    <td>Jan 2, 2024</td>
+                                    <td>Jan 1 - Dec 31, 2023</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                        <button class="btn btn-sm btn-outline-success">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Donor Engagement Report</td>
+                                    <td><span class="badge bg-info">Engagement</span></td>
+                                    <td>Dec 28, 2023</td>
+                                    <td>Nov 1 - Dec 27, 2023</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                        <button class="btn btn-sm btn-outline-success">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Urgent Causes Funding Status</td>
+                                    <td><span class="badge bg-danger">Urgent</span></td>
+                                    <td>Dec 20, 2023</td>
+                                    <td>As of Dec 19, 2023</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                        <button class="btn btn-sm btn-outline-success">Download</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- About/Contact Section -->
+            <section class="content-section" id="about-section">
+                <h1 class="mb-4">About / Contact</h1>
+                
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card donation-card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">About Benevolent Trust</h4>
+                                <p class="card-text">
+                                    Benevolent Trust is a transparent donation platform that connects generous donors with verified causes and individuals in need. Our mission is to empower positive change through effective donation management and build trust between donors and beneficiaries.
+                                </p>
+                                <p class="card-text">
+                                    Founded in 2020, we have facilitated over $5 million in donations to various causes worldwide, impacting thousands of lives. Our platform ensures transparency, accountability, and maximum impact for every contribution.
+                                </p>
+                                <div class="mt-4">
+                                    <h6>Our Core Values:</h6>
+                                    <ul>
+                                        <li><strong>Transparency:</strong> Complete visibility into how funds are used</li>
+                                        <li><strong>Accountability:</strong> Regular reporting and verification of all causes</li>
+                                        <li><strong>Impact:</strong> Focus on creating measurable positive change</li>
+                                        <li><strong>Trust:</strong> Building lasting relationships between donors and recipients</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="card donation-card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Contact Us</h4>
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-envelope me-2 text-primary"></i> Email Address</h6>
+                                    <p class="ms-4">support@benevolenttrust.org</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-phone me-2 text-primary"></i> Phone Number</h6>
+                                    <p class="ms-4">+1 (555) 123-4567</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-map-marker-alt me-2 text-primary"></i> Office Address</h6>
+                                    <p class="ms-4">123 Charity Street, Suite 500<br>San Francisco, CA 94107, USA</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-clock me-2 text-primary"></i> Office Hours</h6>
+                                    <p class="ms-4">Monday - Friday: 9:00 AM - 6:00 PM PST<br>Saturday: 10:00 AM - 4:00 PM PST</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h6>Follow Us</h6>
+                                    <div class="d-flex gap-3 ms-4">
+                                        <a href="#" class="text-primary fs-5"><i class="fab fa-facebook"></i></a>
+                                        <a href="#" class="text-info fs-5"><i class="fab fa-twitter"></i></a>
+                                        <a href="#" class="text-danger fs-5"><i class="fab fa-instagram"></i></a>
+                                        <a href="#" class="text-primary fs-5"><i class="fab fa-linkedin"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Benevolent Trust</h5>
+                    <p style="color: rgba(255,255,255,0.8);">Empowering positive change through transparent and effective donation management.</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#dashboard">Dashboard</a>
+                        <a href="#causes">Donation Causes</a>
+                        <a href="#needy">Needy Contacts</a>
+                        <a href="#givers">Donation Givers</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Resources</h5>
+                    <div class="footer-links">
+                        <a href="#reports">Reports</a>
+                        <a href="#about">About Us</a>
+                        <a href="#about">Contact</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> support@benevolenttrust.org</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Charity St, SF, CA</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="copyright">
+                        <p class="mb-0">© <span id="currentYear">2026</span> Benevolent Trust. All rights reserved. | Developed by <strong>U Devs</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Cause Details Modal -->
+    <div class="modal fade" id="causeModal" tabindex="-1" aria-labelledby="causeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="causeModalLabel">Rebuilding Lives After Disaster in Marawi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <span class="badge badge-urgent me-2">High Urgency</span>
+                            <span class="badge badge-verified">Verified</span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <h5 class="text-success">$38,000 <span class="text-muted">of $50,000</span></h5>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" style="width: 76%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h6 class="mb-3">Full Cause Description</h6>
+                    <p class="mb-4">
+                        The city of Marawi in the Southern Philippines faced unprecedented devastation in 2017 due to armed conflict. Thousands were displaced, homes were destroyed, and livelihoods shattered. Many families are still struggling to rebuild their lives, facing challenges such as lack of housing, limited access to education, and insufficient medical care.
+                    </p>
+                    <p class="mb-4">
+                        Our project aims to provide sustainable shelter solutions, educational support for children, and essential medical aid to families returning to Marawi, helping them regain stability and hope. Your contribution will directly fund the construction of resilient homes, school supplies for displaced children, and medical missions providing much-needed healthcare services.
+                    </p>
+                    
+                    <h6 class="mb-3">Beneficiary Details</h6>
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h6>Marawi Community Foundation</h6>
+                            <p class="mb-1"><strong>Type:</strong> Non-profit Organization</p>
+                            <p class="mb-1"><strong>Location:</strong> Marawi City, Philippines</p>
+                            <p class="mb-1"><strong>Email:</strong> info@marawifoundation.org</p>
+                            <p class="mb-0"><strong>Phone:</strong> +63 917 123 4567</p>
+                        </div>
+                    </div>
+                    
+                    <h6 class="mb-3">Donation Instructions</h6>
+                    <ol class="mb-4">
+                        <li>Select your preferred donation amount below.</li>
+                        <li>Choose your payment method (credit card, PayPal, bank transfer).</li>
+                        <li>Confirm your donation and receive a thank you receipt.</li>
+                    </ol>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Donation Amount</label>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" placeholder="Enter amount" value="50">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select">
+                                <option selected>Credit Card</option>
+                                <option>PayPal</option>
+                                <option>Bank Transfer</option>
+                                <option>Debit Card</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="recurringDonation">
+                        <label class="form-check-label" for="recurringDonation">
+                            Make this a monthly recurring donation
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-donate">Confirm Donation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create New Cause Modal -->
+    <div class="modal fade" id="createCauseModal" tabindex="-1" aria-labelledby="createCauseModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createCauseModalLabel">Create New Cause</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Cause Title</label>
+                            <input type="text" class="form-control" placeholder="Enter cause title">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select">
+                                <option selected>Select category</option>
+                                <option>Medical</option>
+                                <option>Education</option>
+                                <option>Emergency</option>
+                                <option>Food Security</option>
+                                <option>Community</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Enter cause description"></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Target Amount ($)</label>
+                                <input type="number" class="form-control" placeholder="1000">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Urgency Level</label>
+                                <select class="form-select">
+                                    <option selected>Normal</option>
+                                    <option>High</option>
+                                    <option>Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Beneficiary Details</label>
+                            <textarea class="form-control" rows="2" placeholder="Enter beneficiary information"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-donate">Create Cause</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add New Donor Modal -->
+    <div class="modal fade" id="addDonorModal" tabindex="-1" aria-labelledby="addDonorModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addDonorModalLabel">Add New Donor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" placeholder="John">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Donation Type</label>
+                            <select class="form-select">
+                                <option selected>One-time</option>
+                                <option>Monthly</option>
+                                <option>Quarterly</option>
+                                <option>Yearly</option>
+                            </select>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="anonymousDonor">
+                            <label class="form-check-label" for="anonymousDonor">
+                                Anonymous donor (hide name from public lists)
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-donate">Add Donor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar navigation functionality
+            const sidebarLinks = document.querySelectorAll('.sidebar .nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Get target section
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Hide all sections
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show target section
+                    document.getElementById(`${targetSection}-section`).classList.add('active');
+                    
+                    // Update page title
+                    const sectionTitles = {
+                        'dashboard': 'Dashboard Overview',
+                        'causes': 'Donation Causes',
+                        'needy': 'Needy Contacts',
+                        'givers': 'Donation Givers',
+                        'reports': 'Reports',
+                        'about': 'About / Contact'
+                    };
+                    pageTitle.textContent = sectionTitles[targetSection];
+                    
+                    // Close sidebar on mobile after click
+                    if (window.innerWidth < 992) {
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                });
+            });
+            
+            // Sidebar toggle for mobile
+            const sidebarToggler = document.getElementById('sidebarToggler');
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (sidebarToggler) {
+                sidebarToggler.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth < 992) {
+                    if (!sidebar.contains(e.target) && !sidebarToggler.contains(e.target) && 
+                        !mobileToggle.contains(e.target) && sidebar.classList.contains('active')) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // Cause modal data population
+            const causeModal = document.getElementById('causeModal');
+            if (causeModal) {
+                causeModal.addEventListener('show.bs.modal', function(event) {
+                    const button = event.relatedTarget;
+                    const cause = button.getAttribute('data-cause');
+                    
+                    // You can customize modal content based on the cause
+                    // For now, we'll keep the default Marawi content
+                });
+            }
+            
+            // Update current year in copyright
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Simulate data loading with a slight delay
+            setTimeout(() => {
+                // Add animation to stat cards on page load
+                document.querySelectorAll('.stat-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 300);
+            
+            // Initialize all stat cards with animation
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+            });
+        });
+    </script>
+</body>
+</html>
